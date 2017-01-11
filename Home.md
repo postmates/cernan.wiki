@@ -10,8 +10,8 @@ staff.
 Here are things you might find interesting if you're looking to use cernan in
 your own infra:
 
-  * [Feature Comparison](Feature-Comparison)
   * [Quickstart Installation](Quickstart)
+  * [Feature Comparison](Feature-Comparison)
   * [Benchmarks](Benchmarks)
 
 You'll find a full table of contents in the sidebar to this wiki. 
