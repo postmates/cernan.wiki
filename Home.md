@@ -1,6 +1,9 @@
 Welcome to the cernan wiki!
 
-There is much more to do here as we'll eventually open-source cernan and announce it to the wide-world. 
+![Eugene Cernan, Apollo 17 EVA](Gene-Cernan-1-578x485.jpg)
+
+There is much more to do here as we'll eventually open-source cernan and
+announce it to the wide-world.
 
 Uh, initial page ideas: 
 
