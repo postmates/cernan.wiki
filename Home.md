@@ -1,11 +1,9 @@
-Welcome to the cernan wiki!
-
 [[images/Gene-Cernan-1-578x485.jpg]]
 
-There is much more to do here as we'll eventually open-source cernan and
-announce it to the wide-world.
-
-Uh, initial page ideas: 
+Cernan is a telemetry and logging aggregation server. It exposes a statsd and
+graphite interface and can ingest logs as well. In the Glorious Future cernan
+will be able to act as a forwarding server and be able to do in-flight
+manipulation of data.
 
 * cernan features / cernan vs. OTHER_SYSTEM matrix 
 * elaboration of the individual sections now in the readme 
