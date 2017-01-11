@@ -1,4 +1,4 @@
-[[images/Gene-Cernan-1-578x485.jpg]]
+[[images/as17-147-22527-large.jpg]]
 
 Cernan is a telemetry and logging aggregation server. It exposes a statsd and
 graphite interface and can ingest logs as well. In the Glorious Future cernan
