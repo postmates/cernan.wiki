@@ -13,6 +13,7 @@ your own infra:
   * [Quickstart Installation](Quickstart)
   * [Feature Comparison](Feature-Comparison)
   * [Benchmarks](Benchmarks)
+  * [Configuration](Configuration)
 
 You'll find a full table of contents in the sidebar to this wiki. 
 
