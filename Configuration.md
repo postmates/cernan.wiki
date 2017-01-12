@@ -1,9 +1,14 @@
-# Configuration
+Cernan has many different options to configure its runtime behaviour. While a
+few command line flags are available the preferred method to configure cernan is
+via a toml file. This page discusses the options available for configuration in
+that format.
 
 ## Sources
 
 The cernan server has options to control which ports and protocols are running
-ingestion interfaces. These are referred to as 'sources'. 
+ingestion interfaces. These are referred to as 'sources'. You may read more
+about sources [here](Sources). In this example we enable three sources, one each
+for statsd, graphite and native:
 
 ```
 [sources.statsd.primary]
@@ -78,9 +83,10 @@ patterns, though it make take up to a minute for cernan to start ingesting them.
 
 ## Forwards
 
-A forward is a routing distination from one source to potentially many
-sinks. Each source _must_ set at least one forward. Forwards are configured
-through the `forwards` parameter on each source. Consider the following:
+A forward is a routing distination from one source or filter to potentially many
+sinks or filters. Each source _must_ set at least one forward. Forwards are
+configured through the `forwards` parameter on each source. Consider the
+following:
 
 ```
 [sources]
@@ -113,7 +119,7 @@ enabled. The primary statsd source is will forward all of its metrics to the
 console sink while the secondary statsd source will forward to the null
 sink. The graphite source will forward its metrics to all available sinks.
 
-## Changing how frequently metrics are output
+## Flush Interval
 
 By default cernan's sinks will flush every sixty seconds. You may adjust this
 behaviour can be configured by modifying the `flush-interval` directive:
@@ -122,10 +128,9 @@ behaviour can be configured by modifying the `flush-interval` directive:
 seconds. [default: 60].  ```
 
 The `flush-interval` does not affect aggregations. A full discussion of cernan's
-aggregation model is discussed in the sub-section
-[Aggregation](#Aggregation).
+aggregation model is discussed in the page [data-model](data-model).
 
-## Where Cernan stores its on-disk queues
+## Data Directory 
 
 By default cernan will put its on-disk queues into TMPDIR. While this is
 acceptable for testing and development this is not desirable for production
@@ -156,10 +161,6 @@ bin_width = 1
 [sinks.wavefront]
 bin_width = 10
 ```
-
-How many points will this ellide? If the `flush-interval` of the system is `F`
-and the QOS for a given type of metic is `Q` then the maximum number of points
-that will be retained in `F` is `ceil(F/bin_width)`. By default, `F=60`.
 
 ## Filters
 
@@ -234,8 +235,7 @@ Payloads are indexed from 1. Negative offsets are also supported, as in
 Lua. This is a break from similar systems like heka that index from 0. Metrics
 and logs are indexed separately. 
 
-Please see [the wiki](https://github.com/postmates/cernan/wiki/Filter-API) for
-information on the full API.
+Please see [Filters-API](Filters-API) in this wiki for more details.
 
 ## Sinks
 
