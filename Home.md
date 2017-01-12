@@ -10,7 +10,7 @@ staff.
 Here are things you might find interesting if you're looking to use cernan in
 your own infra:
 
-  * [Quickstart Installation](Quickstart)
+  * [Quickstart](Quickstart)
   * [Feature Comparison](Feature-Comparison)
   * [Benchmarks](Benchmarks)
   * [Configuration](Configuration)
