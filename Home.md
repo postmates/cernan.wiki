@@ -15,4 +15,4 @@ your own infra:
   * [Benchmarks](Benchmarks)
   * [Configuration](Configuration)
 
-You'll find a full table of contents in the sidebar to this wiki. 
+You'll find a full table of contents in the sidebar to this wiki. It is presented in roughly recommended reading order. 
