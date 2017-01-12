@@ -7,8 +7,60 @@ that format.
 
 The cernan server has options to control which ports and protocols are running
 ingestion interfaces. These are referred to as 'sources'. You may read more
-about sources [here](Sources). In this example we enable three sources, one each
-for statsd, graphite and native:
+about sources [here](Sources). By default cernan will listen on UDP:8125 and
+TCP:2003 for statsd and graphite traffic. In the following, all sources that can be enabled with defaults are:
+
+```toml
+[sources]
+  [sources.statsd.primary]
+  [sources.graphite.primary]
+  [sources.native]
+```
+
+### statsd 
+
+The statsd source
+accepts
+[etsy/statsd](https://github.com/etsy/statsd/blob/master/docs/metric_types.md)
+encoded payloads. This source will listen on both IPv4 and IPv6 UDP sockets with
+configurable port. The options available for statsd are:
+
+```
+enabled=<BOOL>
+port=<PORT>
+delete-gauges=<BOOL>
+```
+
+You may configure multiple statsd sources. A fully explicit configuration of
+three statsd sources follows:
+
+```toml
+[sources]
+  [sources.statsd.primary]
+  enabled = true
+  port = 8125
+  delete-gauges = true
+  forwards = [...]
+
+  [sources.statsd.secondary]
+  enabled = true
+  port = 8126
+  delete-gauges = false
+  forwards = [...]
+
+  [sources.statsd.disabled]
+  enabled = false
+  port = 8127
+  delete-gauges = true
+  forwards = [...]
+```
+
+We defer discussion of `forwards` to a [later section](#forwards).
+
+CONTINUE ON FROM HERE ONE FOR EACH SOURCE 
+
+In this example we enable three
+sources, one each for statsd, graphite and native:
 
 ```
 [sources.statsd.primary]
@@ -128,7 +180,7 @@ behaviour can be configured by modifying the `flush-interval` directive:
 seconds. [default: 60].  ```
 
 The `flush-interval` does not affect aggregations. A full discussion of cernan's
-aggregation model is discussed in the page [data-model](data-model).
+aggregation model is discussed in this wiki's [data model](Data-Model) page.
 
 ## Data Directory 
 
@@ -242,9 +294,9 @@ Please see [Filters-API](Filters-API) in this wiki for more details.
 By default no sinks are enabled. In this mode cernan server doesn't do that
 much. Sinks are configured individually, by name. To enable a sink with defaults
 it is sufficient to make an entry for it. In the following, all sinks are
-enabled with their default:
+enabled with their defaults:
 
-```
+```toml
 [sinks]
   [sinks.console]
   [sinks.wavefront]
@@ -263,8 +315,7 @@ source = cernan
 ```
 
 Each key / value pair will converted to the appropriate tag, depending on the
-sink. Milestone [0.5.0 - agena](https://github.com/postmates/cernan/milestone/7)
-increases cernan's ambitions with regard to tags.
+sink.
 
 ### console
 
@@ -273,11 +324,17 @@ The console sink accepts points and aggregates them into
 the wavefront sink does. The console sink will, once per `flush-interval`, print
 its aggregations. The console sink is useful for smoke testing applications.
 
-The console sink accepts only one configuration parameter, `bin_width`.
+The console sink accepts only one configuration parameter, `bin_width`. A fully
+explicit configuration of the console sink follows:
 
+```toml
+[sinks]
+  [sinks.console]
+  bin_width = 10
 ```
-bin_width=<INT>    The width in seconds for aggregating bins. [default: 1].
-```
+
+This enables the console sink and aggregates all points into bins ten seconds
+wide.
 
 ### wavefront
 
@@ -290,8 +347,19 @@ host=<STRING>      The host wavefront proxy is running on. [default: 127.0.0.1].
 bin_width=<INT>    The width in seconds for aggregating bins. [default: 1].
 ```
 
-You may find an example configuration file in `examples/configs/basic.toml` The
-TOML specification is [here](https://github.com/toml-lang/toml).
+A fully explicit configuration of the wavefront sink follows: 
+
+```toml
+[sinks]
+  [sinks.wavefront]
+  bin_width = 10
+  host = "wavefront-proxy.example.org"
+  port = 2878
+```
+
+This enables the wavefront sink, pointing cernan to a proxy running at
+"wavefront-proxy.example.org" which listens on port 2878. The wavefront sink
+will aggregate into bins ten seconds wide. 
 
 ### influxdb
 
@@ -303,138 +371,86 @@ host=<STRING>      The host influxdb is running on. [default: 127.0.0.1].
 bin_width=<INT>    The width in seconds for aggregating bins. [default: 1].
 ```
 
-You may find an example configuration file in `examples/configs/basic.toml` The
-TOML specification is [here](https://github.com/toml-lang/toml).
+A fully explicit configuration of the wavefront sink follows: 
+
+```toml
+[sinks]
+  [sinks.influxdb]
+  bin_width = 10
+  host = "influxdb.example.org"
+  port = 8089
+```
+
+This enables the influxdb sink, pointing cernan to a proxy running at
+"influxdb.example.org" which listens on port 8089. The influxdb sink
+will aggregate into bins ten seconds wide. 
 
 ### null
 
 The null sink accepts points and immediately discards them. This is useful for
-testing deployments of cernan, especially on systems with slow disks. For more
-information, see the section on 'Durability' and also the section on 'Resource
-Consumption'.
+testing deployments of cernan and for profiling runs. There are no configurable
+options for the null sink.
 
-There are no configurable options for the null sink.
+A fully explicit configuration of the null sink follows:
+
+```toml
+[sinks]
+  [sinks.null]
+```
 
 ### firehose 
 
 The `firehose` sink accepts logging information and emits it
 into
 [Amazon Kinesis Firehose](https://aws.amazon.com/kinesis/firehose/). Kinesis
-Firehose can be configured to emit into multiple targets.
-
-You may configure multiple firehoses. In the following, two firehoses are
-configured: 
+Firehose can be configured to emit into multiple targets. The options available
+for firehose are:
 
 ```
-[sinks.firehose.stream_one]
-delivery_stream = "stream_one"
-batch_size = 20
-
-[sinks.firehose.stream_two]
-delivery_stream = "stream_two"
-batch_size = 800
-region = "us-east-1"
+delivery_stream=<STRING>  The delivery stream to emit into. 
+region=<STRING>           The AWS region to emit into. [default: "us-west-2"].
+batch_size=<INT>          The total number of records to report, per emission. [default: 400].
 ```
 
-By default, region is equivalent to `us-west-2`. In the above `stream_one`
-should exist in `us-west-2` and `stream_two` in `us-east-1`. 
+You may configure multiple firehoses. A fully explicit configuration of firehose
+sinks follow:
+
+```toml
+[sinks]
+  [sinks.firehose.stream_one]
+  delivery_stream = "stream_one"
+  batch_size = 20
+
+  [sinks.firehose.stream_two]
+  delivery_stream = "stream_two"
+  batch_size = 400
+  region = "us-east-1"
+```
+
+This enable two firehose sinks, the one reporting to "stream_two" in `us-east-1`
+and the other reporting to "stream_one" in `us-west-2`. Emission to "stream_one"
+will have only 20 records per batch write where "stream_two" will attempt 400.
 
 ### native 
 
 The `native` sink accepts both telemetry and logging information and is intended
-to be used for one cernan to pass information onto another. In earlier versions
-of cernan this was referred to as 'federation' but over an undefined
-protocol. The `native` sink uses cernan's native protocol, defined above.
+to be used for one cernan to pass information onto another. The `native` source
+uses cernan's native protocol,
+discussed [elsewhere in this wiki](Sources#native). You may have only one native
+sink.
 
-You may have only one native sink. 
+A fully explicit configuration of native sinks follow:
 
 ```
-[sinks.native]
-host = "foo.example.com"
-port = 1972
-```
-
-- - - 
-
-Write the following configuration out to disk 
-
-Consider the following configuration:
-
-```toml
-data-directory = "data/"
-scripts-directory = "examples/scripts/"
-
-flush-interval = 5
-
-[tags]
-service = "really_important"
-machine_id = "hopper-compute00"
-
-[sources]
-  [sources.statsd.primary]
-  enabled = true
-  port = 8125
-  forwards = ["sinks.console", "sinks.influxdb", "sinks.wavefront"]
-
-  [sources.native_server]
-  ip = "127.0.0.1"
-  port = 1972
-  forwards = ["sinks.influxdb", "sinks.wavefront"]
-
-  [sources.graphite.primary]
-  enabled = true
-  port = 2004
-  forwards = ["filters.collectd_scrub"]
-
-  [sources.graphite.secondary]
-  enabled = true
-  port = 2005
-  forwards = ["sinks.native"]
-
-  [sources.files]
-  [sources.files.var_log]
-  path = "/var/log/*.log"
-  forwards = ["sinks.firehose.stream_one"]
-
-[filters]
-  [filters.collectd_scrub]
-  script = "collectd_scrub.lua"
-  forwards = ["sinks.wavefront"]
-
 [sinks]
-  [sinks.console]
-  bin_width = 1
-
-  [sinks.wavefront]
-  port = 2878
-  host = "yourproxy.example.org"
-  bin_width = 1
-
-  [sinks.influxdb] 
-  port = 8089
-  host = "influxdb.example.org"
-  bin_width = 1
-
   [sinks.native]
   host = "cernan.example.org"
   port = 1972
-
-  [sinks.firehose.stream_one]
-  delivery_stream = "stream_one"
-  batch_size = 800
-  region = "us-east-1"
 ```
 
-There is... there is a lot going on here. Let's break it down. 
+This enables the firehose sink, reporting to a cernan at "cernan.example.org"
+listening on port 1972.
 
-```toml
-data-directory = "data/"
-scripts-directory = "examples/scripts/"
+### prometheus 
 
-flush-interval = 5
-
-[tags]
-service = "really_important"
-machine_id = "hopper-compute00"
-```
-
+TODO 
