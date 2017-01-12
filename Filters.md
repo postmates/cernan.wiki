@@ -124,7 +124,80 @@ end
 The old value will be returned if it existed, else nil. 
 
 ### `metric_tag_value`
+
+This function returns the value of a tag in the referenced telemetry
+structure. In the following function we query for the value of key "bizz".
+
+```lua
+function process_metric(pyld)
+   payload.metric_tag_value(pyld, 1, "bizz")
+end
+```
+
+The value will be returned if it exists, else nil. 
+
 ### `metric_value`
+
+This function performs a value query against the stored samples of the telemetry
+structure, obeying its AggregationMethod. A number is returned if there are
+values in the telemetry, else nil.
+
+```lua
+function process_metric(pyld)
+   print(payload.metric_value(pyld, 1))
+end
+```
+
 ### `push_log`
+
+This function appends a log line structure to the payload. This always succeeds
+and there is no return value.
+
+```lua
+count_per_tick = 0
+
+function process_metric(pyld)
+   count_per_tick = count_per_tick + 1
+end
+
+function process_log(pyld)
+   count_per_tick = count_per_tick + 1
+end
+
+function tick(pyld)
+   payload.push_log(pyld, string.format("count_per_tick: %s", count_per_tick))
+   count_per_tick = 0
+end 
+```
+
+In the above we count the number of telemetry and log lines that come through
+this filter and periodically write a log line describing how many have come
+through.
+
 ### `push_metric`
+
+This function appends a telemetry structure to the payload. This always succeeds
+and there is no return value.
+
+```lua
+count_per_tick = 0
+
+function process_metric(pyld)
+   count_per_tick = count_per_tick + 1
+end
+
+function process_log(pyld)
+   count_per_tick = count_per_tick + 1
+end
+
+function tick(pyld)
+   payload.push_metric(pyld, "count_per_tick", count_per_tick)
+   count_per_tick = 0
+end 
+```
+
+In the above we count the number of telemetry and log lines that come through
+this filter and periodically write a log line describing how many have come
+through.
+
 ### `set_metric_name`
