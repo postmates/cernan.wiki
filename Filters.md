@@ -27,14 +27,18 @@ end
 
 Each function is passed an opaque `payload` structure. This structure, in
 effect, is two arrays of log lines and telemetry structures. Each array can be
-independently indexed. The filters API indexes from one.
+independently indexed. The filters API indexes from one. The `process_metric`
+and `process_log` functions are called when a telemetry or log line structure is
+available for the filter. `tick` is called once every `flush-interval`. See
+the [configuration page](Configuration#Flush-Interval) in this wiki for more
+information.
+
+You can find example scripts
+in
+[`examples/scripts/`](https://github.com/postmates/cernan/tree/master/examples/scripts) in
+the root of this project.
 
 The functions available for manipulation and querying follow.
-
-TODO: 
-
-  * link to examples
-  * describe when top-level functions get called 
 
 ### `log_remove_tag`
 
