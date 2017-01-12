@@ -8,7 +8,7 @@ to be _reliable_ and _convenient_ to use, both for application engineers and
 operations staff.
 
 Here are things you might find interesting if you're looking to use cernan in
-your own infra:
+your own infrastructure:
 
   * [Quickstart](Quickstart)
   * [Feature Comparison](Feature-Comparison)
