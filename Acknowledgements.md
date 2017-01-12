@@ -11,7 +11,7 @@ problems.
 Finally, thank you to Oliver Troutwine, my beloved Little Man, who passed away
 on September 13, 2016. He and I spent many long hours walking and thinking
 through the difficulties of building empirical models of complex systems, a line
-of thinking from which Cernan was conceived. Cernan was our last project
+of thinking from which cernan was conceived. Cernan was our last project
 together.
 
 [[images/20161108-49790007.jpg]]
