@@ -26,9 +26,10 @@ encoded payloads. This source will listen on both IPv4 and IPv6 UDP sockets with
 configurable port. The options available for statsd are:
 
 ```
-enabled=<BOOL>
-port=<PORT>
-delete-gauges=<BOOL>
+enabled=<BOOL>       Whether the source is enabled. [default: true]
+port=<PORT>          The port for the source to listen on, both IPv4 and IPv6. [default: 8125]
+delete-gauges=<BOOL> Whether gauges will persist across time bins. [default: false]
+forwards=<[STRINGS]> The filters and/or sinks to forward into. 
 ```
 
 You may configure multiple statsd sources. A fully explicit configuration of
@@ -57,69 +58,87 @@ three statsd sources follows:
 
 We defer discussion of `forwards` to a [later section](#forwards).
 
-CONTINUE ON FROM HERE ONE FOR EACH SOURCE 
+### graphite 
 
-In this example we enable three
-sources, one each for statsd, graphite and native:
+The graphite source
+accepts
+[plaintext graphite](https://graphite.readthedocs.io/en/latest/feeding-carbon.html#the-plaintext-protocol) encoded
+payloads. This source will listen on both IPv4 and IPv6 TCP sockets with
+configurable port. The options available for graphite are:
 
-```toml
-[sources.statsd.primary]
-port = 8125 # UDP port to bind for statsd traffic. [default: 8125]
-
-[sources.graphite.primary]
-port = 2003 # TCP port to bind for graphite traffic. [default: 2003]
-
-[sources.native]
-port = 1972 # TCP port to bind for native cernan traffic. [default: 1972]
+```
+enabled=<BOOL>       Whether the source is enabled. [default: true]
+port=<PORT>          The port for the source to listen on, both IPv4 and IPv6. [default: 8125]
+forwards=<[STRINGS]> The filters and/or sinks to forward into. 
 ```
 
-All sources are optional and may be present in configuration but in a disabled
-state. For example, this configuration disables the statsd listeners but keeps
-graphite going:
+You may configure multiple graphite sources. A fully explicit configuration of
+three graphite sources follows:
 
 ```toml
-[sources.statsd.primary]
-enabled = false
-port = 8125
+[sources]
+  [sources.graphite.primary]
+  enabled = true
+  port = 2003
+  delete-gauges = true
+  forwards = []
 
-[sources.statsd.secondary]
-enabled = false
-port = 8126
+  [sources.graphite.secondary]
+  enabled = true
+  port = 2004
+  delete-gauges = false
+  forwards = []
 
-[sources.graphite.primary]
-port = 2003
+  [sources.graphite.disabled]
+  enabled = false
+  port = 2005
+  delete-gauges = true
+  forwards = []
 ```
 
-It is possible to run multiple sources that cover the same protocol so long as
-they are offset on different ports. Each source must be named uniquely. In the
-above we have three sources--only one of which is enabled--named
-`sources.statsd.primary`, `sources.statsd.secondary` and
-`sources.graphite.primary`. All _must_ have a unique name. The native server is
-distinct. It is a singleton.
+We defer discussion of `forwards` to a [later section](#forwards).
 
-The native protocol is cernan's preferred method of ingestion. The file
-`resources/protobufs/native_protocol.proto` defines the encoding. Cernan
-requires that each encoded payload be sent over TCP. The payload must be length
-prefixed, the length being an unsigned, network-ordered 32 bit integer. Please
-see the the above encoding definition for more details.
+### native
 
-In addition to network ports, cernan is able to ingest log files. This is
-configured in a different manner than the above as there may be many different
-file ingesters. Files are also considered sources. 
+The native protocol is cernan's preferred method of ingestion. The
+file
+[`resources/protobufs/native_protocol.proto`](https://github.com/postmates/cernan/blob/master/resources/protobufs/native.proto) defines
+the encoding. Cernan requires that each encoded payload be sent over TCP. The
+payload must be length prefixed, the length being an unsigned, network-ordered
+32 bit integer. Please see the the above encoding definition for more
+details. The options available for native are:
+
+```
+enabled=<BOOL>       Whether the source is enabled. [default: true]
+ip=<IP>              IP address to bind to. [default: 0.0.0.0]
+port=<PORT>          The port for the source to listen on. [default: 1972]
+forwards=<[STRINGS]> The filters and/or sinks to forward into. 
+```
+
+The native source is a singleton: you may have only one. A fully explicit
+configuration of a source follows:
 
 ```toml
-[sources.files.very_important]
-path = "/var/log/upstart/very_important.log"
+[sources]
+  [sources.native]
+  ip = "127.0.0.1"
+  port = 1972
 ```
 
-Will follow a single file. 
+We defer discussion of `forwards` to a [later section](#forwards).
 
-```toml
-[sources.files.var_log_logs]
-path = "/var/log/**/*.log"
+### files 
+
+The file source reads line-oriented log files from disk. This source will follow
+files across truncations in the manner of tail. The options available for files are:
+
+```
+path=<STRING>        The file path to watch for lines.
+forwards=<[STRINGS]> The filters and/or sinks to forward into.
 ```
 
-Will follow all files that match the above pattern. 
+You may configure multiple file sources. A fully explicit configuration of two
+file sources follow:
 
 ```toml
 [sources.files.var_log_logs]
@@ -129,9 +148,12 @@ path = "/var/log/**/*.log"
 path = "/tmp/temporary.log"
 ```
 
-Will follow all the files that match `/var/log/**/*.log` as well as
-`/tmp/temporary.log`. Cernan will pick up new files that match the given
-patterns, though it make take up to a minute for cernan to start ingesting them.
+The source `files.var_log_logs` will files whose paths match
+`/var/log/**/*.log`. The source `files.temporary_log` will match only
+`/tmp/temporary.log`. Cernan will discover and follow new matching files as they
+are created.
+
+We defer discussion of `forwards` to a [later section](#forwards).
 
 ## Forwards
 
@@ -218,8 +240,8 @@ bin_width = 10
 
 Cernan provides a facility for transforming in-flight telemetry and logs. This
 facility is the 'filter'. Filters are programmable
-in [lua 5.3](https://www.lua.org/). The full API is documented in the project
-wiki [here](https://github.com/postmates/cernan/wiki/Filter-API). 
+in [lua 5.3](https://www.lua.org/). The full API is
+documented [elsewhere in this wiki](Filters#api).
 
 Let's say we want to write a filter to strip instance metadata from collectd
 metrics. Recall that collectd metric names look like so:

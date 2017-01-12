@@ -188,13 +188,13 @@ function tick(pyld)
 end 
 ```
 
-The filter API is described [elsewhere in this wiki](Filter-API) but suffice it
+The filter API is described [elsewhere in this wiki](Filters#api) but suffice it
 to say for now that the function `process_metric` will be called for each bit of
 telemetry sent through cernan and the function in the above script will replace
 the name of each metric
 with [`frau_im_mond`](https://en.wikipedia.org/wiki/Woman_in_the_Moon). A more
 complicated scripts--in use at Postmates--is
-`examples/scripts/collectd_scrub.lua`. 
+`examples/scripts/collectd_scrub.lua`.
 
 That's pretty much it for the basics! 
 
