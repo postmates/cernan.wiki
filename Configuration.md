@@ -40,19 +40,19 @@ three statsd sources follows:
   enabled = true
   port = 8125
   delete-gauges = true
-  forwards = [...]
+  forwards = []
 
   [sources.statsd.secondary]
   enabled = true
   port = 8126
   delete-gauges = false
-  forwards = [...]
+  forwards = []
 
   [sources.statsd.disabled]
   enabled = false
   port = 8127
   delete-gauges = true
-  forwards = [...]
+  forwards = []
 ```
 
 We defer discussion of `forwards` to a [later section](#forwards).
@@ -62,7 +62,7 @@ CONTINUE ON FROM HERE ONE FOR EACH SOURCE
 In this example we enable three
 sources, one each for statsd, graphite and native:
 
-```
+```toml
 [sources.statsd.primary]
 port = 8125 # UDP port to bind for statsd traffic. [default: 8125]
 
@@ -77,7 +77,7 @@ All sources are optional and may be present in configuration but in a disabled
 state. For example, this configuration disables the statsd listeners but keeps
 graphite going:
 
-```
+```toml
 [sources.statsd.primary]
 enabled = false
 port = 8125
@@ -107,21 +107,21 @@ In addition to network ports, cernan is able to ingest log files. This is
 configured in a different manner than the above as there may be many different
 file ingesters. Files are also considered sources. 
 
-```
+```toml
 [sources.files.very_important]
 path = "/var/log/upstart/very_important.log"
 ```
 
 Will follow a single file. 
 
-```
+```toml
 [sources.files.var_log_logs]
 path = "/var/log/**/*.log"
 ```
 
 Will follow all files that match the above pattern. 
 
-```
+```toml
 [sources.files.var_log_logs]
 path = "/var/log/**/*.log"
 
@@ -140,7 +140,7 @@ sinks or filters. Each source _must_ set at least one forward. Forwards are
 configured through the `forwards` parameter on each source. Consider the
 following:
 
-```
+```toml
 [sources]
   [sources.statsd.primary] 
   enabled = true
@@ -189,7 +189,7 @@ acceptable for testing and development this is not desirable for production
 deployments. You may adjust where cernan stores its on-disk queues with the
 `data-directory` directive:
 
-```
+```toml
 data-directory = "/var/lib/cernan/"
 ```
 
@@ -206,7 +206,7 @@ aggregation bins on a per-source basis. For instance, the following will
 aggregate points into 1 second bins on the console sink and 10 second bins for
 the wavefront sink:
 
-```
+```toml
 [sinks.console]
 bin_width = 1
 
@@ -229,7 +229,7 @@ metrics. Recall that collectd metric names look like so:
 and what we'd like to do is avoid emitting the 'computer_name' to our
 sinks. Enabling filters in configuration is much like enabling a sink or source. 
 
-```
+```toml
 scripts-directory = "examples/scripts/"
 
 [sources]
@@ -251,7 +251,7 @@ scripts-directory = "examples/scripts/"
 Note that `scripts-directory` must exist and contain the file
 `collectd_scrub.lua`. The scrub program:
 
-```
+```lua
 count_per_tick = 0
 
 function process_metric(pyld)
@@ -309,7 +309,7 @@ metric. These are called "tags" by some aggregators and cernan uses this
 terminology. In AWS you might choose to include your instance ID with each
 metric point, as well as the service name. You may set tags like so:
 
-```
+```toml
 [tags]
 source = cernan
 ```
@@ -441,7 +441,7 @@ sink.
 
 A fully explicit configuration of native sinks follow:
 
-```
+```toml
 [sinks]
   [sinks.native]
   host = "cernan.example.org"
