@@ -19,32 +19,10 @@ by issuing
 
 and following the onscreen instructions. Run
 
-    > cargo run -- --console
+    > cargo run -- -vv --console
 
-and you're good to go. `cargo install` will drop a binary in your path or you
-can `cargo run` from inside this project. If you would like to debug your
-service--to determine if the telemetry you intend is issued--run cernan like
-
-    > cargo run -- --console -vvvv
-
-and full trace output will be reported to the tty.
-
-## Run Cernan in a container
-
-Static builds of Cernan has been published to quay.io/postmates/cernan 
-(private for now).  To run these, login to quay and run:
-
-    > docker login quay.io
-    > docker run quay.io/postmates/cernan:<VERSION> 
-
-You'll want to mount a volume to provide a custom configuration file and point 
-to it with command line options, for example:
-
-    > docker run -v full_path_with_conf_file=/etc/cernan quay.io/postmates/cernan:<VERSION>
-
-For a custom filename:
-  
-    > docker run -v full_path_with_conf_file=/etc/cernan quay.io/postmates/cernan:<VERSION> -C /etc/cernan/my_custom_conf
+and you're good to go. Cernan will now be listening to statsd on UDP:8125 and
+graphite plaintext on TCP:2003.
 
 # Example Configuration 
 
