@@ -31,6 +31,11 @@ independently indexed. The filters API indexes from one.
 
 The functions available for manipulation and querying follow.
 
+TODO: 
+
+  * link to examples
+  * describe when top-level functions get called 
+
 ### `log_remove_tag`
 
 This function removes a tag--if it exists--from the referenced log line
@@ -201,3 +206,12 @@ this filter and periodically write a log line describing how many have come
 through.
 
 ### `set_metric_name`
+
+This function sets the name of the referenced telemetry structure. It always
+succeeds.
+
+```lua
+function process_metric(pyld)
+   print(payload.set_metric_name(pyld, 1, "new_metric_name"))
+end
+```
