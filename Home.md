@@ -16,4 +16,3 @@ your own infra:
   * [Configuration](Configuration)
 
 You'll find a full table of contents in the sidebar to this wiki. 
-
