@@ -2,14 +2,13 @@ This page covers the available sources.
 
 ## Stable
 
+### Files
+
+### Graphite
+
 ### Native
 
 ### Statsd
 
-### Graphite
-
 ## Experimental 
 
-### Prometheus 
-
-### InfluxDB
