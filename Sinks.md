@@ -21,7 +21,9 @@ the
 [native protocol](https://github.com/postmates/cernan/blob/master/resources/protobufs/native.proto) and
 forwards these on to another cernan instance, preserving all associated
 metadata. This sink is intended to be used to avoid aggregation costs on
-particularly sensitive hosts. You can
+particularly sensitive hosts or for use by clients that want flexible 
+ingestion. For instance, you can send a telemetry stream through the
+native protocol that varies in its metadata tagging through time.
 
 ### Null
 
