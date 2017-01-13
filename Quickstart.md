@@ -19,7 +19,7 @@ by issuing
 
 and following the onscreen instructions. Run
 
-    > cargo run -- -vv --console
+    > cargo run -- -vv --config examples/configs/quickstart.toml
 
 and you're good to go. Cernan will now be listening to statsd on UDP:8125 and
 graphite plaintext on TCP:2003.
