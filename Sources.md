@@ -47,16 +47,6 @@ Telemetry {
 
 That is, all graphite messages are interpreted as an ephemeral, SET Telemetry message. 
 
-### Native
-
-The native source is the preferred method for clients which want precise control
-over the interpretation of their metrics or intend to ship metrics at a high
-rate. The native source is defined by the native protocol, discussed at
-length
-[here](https://github.com/postmates/cernan/blob/master/resources/protobufs/native.proto). There
-is no interpretive step for the native protocol as it and cernan's internal
-model are the same.
-
 ### Statsd
 
 The statsd source
@@ -88,4 +78,16 @@ In order, these map as follows:
 
 ## Experimental 
 
-At present there are no experimental sources. 
+### Native
+
+The native source is the preferred method for clients which want precise control
+over the interpretation of their metrics or intend to ship metrics at a high
+rate. The native source is defined by the native protocol, discussed at
+length
+[here](https://github.com/postmates/cernan/blob/master/resources/protobufs/native.proto). There
+is no interpretive step for the native protocol as it and cernan's internal
+model are the same.
+
+Though it is the preferred method, there are very few clients using the native
+source. We would like community feedback on its ergonomics before declaring it
+stable. 
