@@ -309,7 +309,7 @@ Payloads are indexed from 1. Negative offsets are also supported, as in
 Lua. This is a break from similar systems like heka that index from 0. Metrics
 and logs are indexed separately. 
 
-Please see [Filters#api](Filters-API) in this wiki for more details.
+Please see [Filters-API](Filters#api) in this wiki for more details.
 
 ## Sinks
 
