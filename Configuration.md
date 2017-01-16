@@ -189,14 +189,14 @@ following:
 
 This sets up a cernan to have two statsd sources, running on ports 8125 and
 8126, named 'primary' and 'secondary'. Additionally, a sole graphite source is
-enabled. The primary statsd source is will forward all of its metrics to the
+enabled. The primary statsd source will forward all of its metrics to the
 console sink while the secondary statsd source will forward to the null
 sink. The graphite source will forward its metrics to all available sinks.
 
 ## Flush Interval
 
 By default cernan's sinks will flush every sixty seconds. You may adjust this
-behaviour can be configured by modifying the `flush-interval` directive:
+behaviour by modifying the `flush-interval` directive:
 
 ``` flush-interval=<INT> How frequently to flush metrics to the sinks in
 seconds. [default: 60].  ```
