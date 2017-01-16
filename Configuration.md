@@ -219,7 +219,7 @@ In the above, we are requiring that cernan store its files in
 `/var/lib/cernan`. The structure of this data is not defined. Cernan will _not_
 create the path `data-directory` points to if it does not exist.
 
-## Elliding Points
+## Eliding Points
 
 In some cases it's not nessary for cernan to ship the aggregates of each point
 for every second it receives them to achieve a statistically accurate impression
