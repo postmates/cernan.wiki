@@ -79,7 +79,11 @@ traffic.
     
 If you don't know the statsd protocol, that's okay. What we're doing here is
 sending a gauge metric with the name "foo.bar" and random values between 1 and
-1000 to cernan. After five seconds you ought to see output from cernan that
+1000 to cernan. 
+
+OSX: NOTE that `gshuf` may not be available, but that can be installed by `brew install coreutils`.
+
+After five seconds you ought to see output from cernan that
 looks kind of like this:
 
 ```
