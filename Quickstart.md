@@ -14,8 +14,8 @@ Recent versions of OSX may have some goofy OpenSSL issues, which can be resolved
 by issuing
 
     > brew install openssl
-    > export OPENSSL_INCLUDE_DIR=/usr/local/opt/openssl/include
-    > export DEP_OPENSSL_INCLUDE=/usr/local/opt/openssl/include
+    > export OPENSSL_INCLUDE_DIR=`brew --prefix openssl`/include
+    > export OPENSSL_LIB_DIR=`brew --prefix openssl`/lib
 
 and following the onscreen instructions. Run
 
