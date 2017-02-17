@@ -475,4 +475,24 @@ listening on port 1972.
 
 ### prometheus 
 
-TODO 
+The `prometheus` sink accepts telemetry and is intended to be a scrape interface
+for used for [prometheus](https://prometheus.io/). The options available for 
+prometheus are:
+
+```
+port=<INTEGER>         The port to start the prometheus HTTP server on. [default: 8086]
+host=<STRING>          The host to bind the prometheus HTTP server to. [default: "127.0.0.1"]
+bin_width=<INTEGER>    The width in seconds for aggregating bins. [default: 1].
+```
+
+A fully explicit configuration of native sinks follow:
+
+```toml
+[sinks]
+  [sinks.prometheus]
+  host = "cernan.example.org"
+  port = 8086
+  bin_width = 10
+```
+
+This enables the prometheus sink, listening at "cernan.example.org" on port 8086.
