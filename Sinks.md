@@ -41,8 +41,6 @@ The firehose sink emits metrics
 into [Amazon Firehose](https://aws.amazon.com/kinesis/firehose/), for achival or
 indexing, depending on how Firehose itself has been configured.
 
-## Experimental 
-
 ### InfluxDB
 
 The influxdb sink emits Telemetry into [InfluxDB](https://www.influxdata.com/),
