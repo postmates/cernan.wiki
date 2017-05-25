@@ -21,13 +21,12 @@ and following the onscreen instructions. Run
 
     > cargo run -- -vv --config examples/configs/quickstart.toml
 
-and you're good to go. Cernan will now be listening to statsd on UDP:8125 and
-graphite plaintext on TCP:2003.
+and you're good to go. Cernan will now be listening for statsd packets on UDP port 8125.
 
 # Example Configuration 
 
 Now that you have a cernan instance built, let's get cernan accepting statsd
-traffic and printing the aggregation out to console. You'll can find the
+traffic and printing the aggregation out to console. You can find the
 configuration file we'll be discussing in the cernan project, the file
 `examples/configs/quickstart.toml`. It looks like so:
 
