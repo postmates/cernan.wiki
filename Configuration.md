@@ -198,11 +198,12 @@ sink. The graphite source will forward its metrics to all available sinks.
 By default cernan's sinks will flush every sixty seconds. You may adjust this
 behaviour by modifying the `flush-interval` directive:
 
-``` flush-interval=<INT> How frequently to flush metrics to the sinks in
-seconds. [default: 60].  ```
+`flush-interval=<INT> How frequently to flush metrics to the sinks in seconds. [default: 60].`
 
 The `flush-interval` does not affect aggregations. A full discussion of cernan's
-aggregation model is discussed in this wiki's [data model](Data-Model) page.
+aggregation model is discussed in this wiki's [data model](Data-Model) page. Sinks
+will accept independent flush interval configuration but this must be specified with
+`flush_interval`. Note the underscore. 
 
 ## Data Directory 
 
