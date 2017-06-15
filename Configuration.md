@@ -526,7 +526,7 @@ host=<STRING>          The host to bind the prometheus HTTP server to. [default:
 bin_width=<INTEGER>    The width in seconds for aggregating bins. [default: 1].
 ```
 
-A fully explicit configuration of native sinks follow:
+A fully explicit configuration of prometheus sink follows:
 
 ```toml
 [sinks]
@@ -537,3 +537,30 @@ A fully explicit configuration of native sinks follow:
 ```
 
 This enables the prometheus sink, listening at "cernan.example.org" on port 8086.
+
+### elasticsearch 
+
+The `elasticsearch` sink accepts log lines and is intended to used in a similar 
+manner to the firehose sink, above. All writes are placed under the YYYY-MM-DD 
+index, though a prefix may be configured. The options available for elasticsearch are:
+
+```
+port=<INTEGER>         The port to ship log lines to. [default: 9200]
+host=<STRING>          The host to ship log lines to. [default: "127.0.0.1"]
+secure=<BOOL>          Whether to attempt HTTPS or not with the elasticsearch host. [default: false]
+index_prefix=<STRING>  The index prefix for elasticsearch writes. [default: ""]
+```
+
+A fully explicit configuration of elasticsearch sink follows:
+
+```toml
+[sinks]
+  [sinks.elasticsearch]
+  host = "cernan.example.org"
+  port = 8086
+  secure = false
+  index_prefix = "logs-"
+  flush_interval = 60
+```
+
+This enables the elasticsearch sink, shipping to "cernan.example.org" on port 8086 with no security. Logs are indexed as above, prefixed by "logs-". Flushes are made every 60 seconds, independent of the global option.
