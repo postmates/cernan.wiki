@@ -381,13 +381,18 @@ wide.
 ### wavefront
 
 The wavefront sink has additional options for defining where the wavefront
-proxy runs:
+proxy runs and what data will be sent to it:
 
 ```
 port=<INT>         The port wavefront proxy is running on. [default: 2878].
 host=<STRING>      The host wavefront proxy is running on. [default: 127.0.0.1].
 bin_width=<INT>    The width in seconds for aggregating bins. [default: 1].
+percentiles=<MAP>  A map from key-name to a percentile.
 ```
+
+cernan is able to compute arbitrary percentiles over its aggregated data. The default
+percentiles sent to the Wavefront sink are given below. This configuration allows end-users to
+reduce or change the percentiles shipped. 
 
 A fully explicit configuration of the wavefront sink follows: 
 
@@ -397,11 +402,27 @@ A fully explicit configuration of the wavefront sink follows:
   bin_width = 10
   host = "wavefront-proxy.example.org"
   port = 2878
+
+  [sinks.wavefront.percentiles]
+  min = 0.0
+  max = 1.0
+  2 = 0.02
+  9 = 0.09
+  25 = 0.25
+  50 = 0.50
+  75 = 0.75
+  90 = 0.90
+  91 = 0.91
+  95 = 0.95
+  98 = 0.98
+  99 = 0.99
+  999 = 0.999
 ```
 
 This enables the wavefront sink, pointing cernan to a proxy running at
 "wavefront-proxy.example.org" which listens on port 2878. The wavefront sink
-will aggregate into bins ten seconds wide. 
+will aggregate into bins ten seconds wide and ship thirteen distinct points
+for every SUMMARY telemetry. 
 
 ### influxdb
 
