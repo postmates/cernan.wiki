@@ -8,7 +8,8 @@ that format.
 The cernan server has options to control which ports and protocols are running
 ingestion interfaces. These are referred to as 'sources'. You may read more
 about sources [here](Sources). By default cernan will listen on UDP:8125 and
-TCP:2003 for statsd and graphite traffic. In the following, all sources that can be enabled with defaults are:
+TCP:2003 for statsd and graphite traffic. In the following, all sources that 
+can be enabled with defaults are:
 
 ```toml
 [sources]
@@ -124,6 +125,24 @@ configuration of a source follows:
   ip = "127.0.0.1"
   port = 1972
 ```
+
+We defer discussion of `forwards` to a [later section](#forwards).
+
+### internal 
+
+The internal sink is cernan's source of self-telemetry. That is, internal code modules
+produce telemetry that can be used by operational staff to understand cernan's runtime 
+behaviour. These are all named `cernan.*`. As of this writing no exact list of self-telemetry
+exists. End-users cannot create self-telemetry. 
+
+The options available for internal are:
+
+```
+forwards=<[STRINGS]> The filters and/or sinks to forward into. 
+```
+
+The internal source is a singleton: you may have only one. If no forwards
+are given the source is considered to be disabled. 
 
 We defer discussion of `forwards` to a [later section](#forwards).
 
