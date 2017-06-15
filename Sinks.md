@@ -33,17 +33,17 @@ performance testing by cernan's developers.
 ### Wavefront
 
 The wavefront sink emits to a wavefront proxy, which eventually aggregates into
-the [https://www.wavefront.com/] product. 
+the [Wavefront](https://www.wavefront.com/) product. 
 
 ### Amazon Firehose
 
 The firehose sink emits metrics
-into [Amazon Firehose](https://aws.amazon.com/kinesis/firehose/), for achival or
+into [Amazon Firehose](https://aws.amazon.com/kinesis/firehose/), for archival or
 indexing, depending on how Firehose itself has been configured.
 
 ### InfluxDB
 
-The influxdb sink emits Telemetry into [InfluxDB](https://www.influxdata.com/),
+The InfluxDB sink emits Telemetry into [InfluxDB](https://www.influxdata.com/),
 a time-series database.
 
 ### Prometheus 
