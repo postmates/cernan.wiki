@@ -278,10 +278,10 @@ scripts-directory = "examples/scripts/"
   [sources.graphite.primary]
   enabled = true
   port = 2004
-  forwards = ["filters.collectd_scrub"]
+  forwards = ["filters.programmable.collectd_scrub"]
 
 [filters]
-  [filters.collectd_scrub]
+  [filters.programmable.collectd_scrub]
   script = "collectd_scrub.lua"
   forwards = ["sinks.console"]
 
