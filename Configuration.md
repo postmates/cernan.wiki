@@ -388,6 +388,7 @@ port=<INT>         The port wavefront proxy is running on. [default: 2878].
 host=<STRING>      The host wavefront proxy is running on. [default: 127.0.0.1].
 bin_width=<INT>    The width in seconds for aggregating bins. [default: 1].
 percentiles=<MAP>  A map from key-name to a percentile.
+padding=<MAP>      A map from aggregation kind to boolean. (Since 0.7.2)
 ```
 
 cernan is able to compute arbitrary percentiles over its aggregated data. The default
@@ -402,6 +403,12 @@ A fully explicit configuration of the wavefront sink follows:
   bin_width = 10
   host = "wavefront-proxy.example.org"
   port = 2878
+
+  [sinks.wavefront.padding]
+  set = true
+  sum = false
+  histogram = true
+  summarize = false
 
   [sinks.wavefront.percentiles]
   min = 0.0
@@ -423,6 +430,11 @@ This enables the wavefront sink, pointing cernan to a proxy running at
 "wavefront-proxy.example.org" which listens on port 2878. The wavefront sink
 will aggregate into bins ten seconds wide and ship thirteen distinct points
 for every SUMMARY telemetry. 
+
+A note on padding: cernan Wavefront sink 'pads' zeros when configured by the
+user. This means that for two points in a time-series separated by more than
+one bin width cernan will insert one or two but no more zeros in the 'gap'. The
+full discussion and justification may be found [here](https://github.com/postmates/cernan/issues/247).
 
 ### influxdb
 
