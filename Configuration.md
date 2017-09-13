@@ -224,6 +224,16 @@ aggregation model is discussed in this wiki's [data model](Data-Model) page. Sin
 will accept independent flush interval configuration but this must be specified with
 `flush_interval`. Note the underscore. 
 
+## Global Tags
+
+For sinks which support it cernan can report metadata about the metric. These are called "tags" by some aggregators and cernan uses this terminology. You may configure tags per-sink – see sink documentation – or you may specify global tags to be applied to all sinks. You may set global tags like so:
+
+[tags]
+source = "cernan"
+hostname = { environment: true, value: "HOSTNAME" }
+
+The first will set the tag `source` to have the value `cernan`, the second will set `hostname` to have the environment variable value of `HOSTNAME`. Each key / value pair will converted to the appropriate tag, depending on the sink.
+
 ## Data Directory 
 
 By default cernan will put its on-disk queues into TMPDIR. While this is
