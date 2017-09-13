@@ -6,6 +6,7 @@
   * [Flush Interval](Configuration#flush-interval)
   * [Data Directory](Configuration#data-directory)
   * [Elliding Points](Configuration#elliding-points)
+  * [Global Tags](Configuration#global-tags)
   * [Filters](Configuration#filters)
   * [Sinks](Configuration#sinks)
 * [Data Model](Data-Model)
