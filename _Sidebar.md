@@ -4,6 +4,7 @@
   * [Sources](Configuration#sources)
   * [Forwards](Configuration#forwards)
   * [Flush Interval](Configuration#flush-interval)
+  * [Hopper Index Size](Configuration#hopper-index-size)
   * [Data Directory](Configuration#data-directory)
   * [Elliding Points](Configuration#elliding-points)
   * [Global Tags](Configuration#global-tags)
