@@ -236,6 +236,16 @@ hostname = { environment: true, value: "HOSTNAME" }
 
 The first will set the tag `source` to have the value `cernan`, the second will set `hostname` to have the environment variable value of `HOSTNAME`. Each key / value pair will converted to the appropriate tag, depending on the sink.
 
+## Hopper Index Size
+
+Cernan separates its source / filter / sink threads by using a disk-backed mpsc variant called Hopper. In overload conditions hopper will buffer data to disk, keeping cernan's memory use low. Hopper works by writing index files to disk. This option controls the maximum size of these files. 
+
+```
+max-hopper-queue-bytes = <INT> Soft-maximum size in bytes of hopper index files [default: 104857600]
+```
+
+The default size of the index files is 100MB. On disk constrained systems with complex event routing you may wish to set this value lower. 
+
 ## Data Directory 
 
 By default cernan will put its on-disk queues into TMPDIR. While this is
