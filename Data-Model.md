@@ -35,23 +35,24 @@ default bin widths are one second. The AggregationMethods are:
     window.
   * `SUMMARIZE` :: Produces a quantile summary of the input samples per time
     window.
-
+  * `HISTOGRAM` :: Produces a binned histogram summary of the input samples
+    per time window. 
   
-No matter the AggregationMethod all cernan telemetry points are stored in
-a
-[quantile structure](https://docs.rs/quantiles/0.3.1/quantiles/ckms/index.html). That
-is for all point values that enter cernan during a given bin cernan will be able
-to answer quantile queries about said values. AggregationMethods provide a
-'face' to this quantile structure if a sink supports it. The Wavefront sink, for example, will honor the AggregationMethod where the Prometheus sink will ignore it. 
+The SUM and SET aggregations are defined in cernan itself. The SUMMARIZE aggregation
+is backed by quantile's [CKMS](https://docs.rs/quantiles/0.6.0/quantiles/ckms/index.html)
+and HISTOGRAM by [Histogram](https://docs.rs/quantiles/0.6.0/quantiles/histogram/index.html).
+Sinks are free to choose how to interpret aggregations. Please see sink 
+documentation for full details. 
 
-Telemetry may also be considered 'persisted' or 'empherial'. A telemetry stream
+Telemetry may also be considered 'persisted' or 'ephemeral'. A telemetry stream
 that is persisted will roll over as the bin window moves forward in time even if
 no additional points are added to the stream. A telemetry stream that is
-empherial will only exist so long as more points are ingested by cernan.
+empherial will only exist so long as more points are ingested by cernan. Sinks
+are free to interpret persistence as they wish. Please see sink documentation
+for full details.
 
 Cernan's internal aggregation model mirrors that laid out in cernan's native
-protocol,
-defined
+protocol, defined
 [here](https://github.com/postmates/cernan/blob/master/resources/protobufs/native.proto). Please
 see the [Sources](Sources) documentation to learn how cernan's source protocols
 map onto this model.
