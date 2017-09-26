@@ -73,8 +73,12 @@ In order, these map as follows:
   * `c` => Telemetry: empherial, SUM
   * `g`, signed => Telemetry: persisted, SUM
   * `g`, unsigned => Telemetry: persisted, SET
-  * `ms` => Telemetry: empherial, SUMMARIZE
-  * `h` => Telemetry: ephemeral, SUMMARIZE
+  * `ms` => Telemetry: empherial, SUMMARIZE | HISTOGRAM
+  * `h` => Telemetry: ephemeral, SUMMARIZE | HISTOGRAM
+
+Please see [statsd source](https://github.com/postmates/cernan/wiki/Configuration#statsd) 
+configuration documentation for a discussion of the SUMMARIZE | HISTOGRAM 
+mapping. 
 
 ## Experimental 
 
