@@ -29,9 +29,23 @@ configurable port. The options available for statsd are:
 ```
 enabled=<BOOL>       Whether the source is enabled. [default: true]
 port=<PORT>          The port for the source to listen on, both IPv4 and IPv6. [default: 8125]
-delete-gauges=<BOOL> Whether gauges will persist across time bins. [default: false]
 forwards=<[STRINGS]> The filters and/or sinks to forward into. 
+mapping = ARRAY      See below
 ```
+
+As alluded to in the [statsd source](https://github.com/postmates/cernan/wiki/Sources#statsd)
+documentation statsd timers and statsd histograms may be mapped to different
+cernan aggregations, either [SUMMARIZE or HISTOGRAM](https://github.com/postmates/cernan/wiki/Data-Model#aggregation). The `mapping` array controls, well, this mapping. Each 
+member of the array is a table with the following options:
+
+```
+mask=<REGEX>         Metrics with names that match mask will be mapped 
+bounds=<FLOAT ARRAY> Sets the upper limit of the histogram bins
+```
+
+If a timer or histogram metric does not match a mapping that metric will be
+interpreted as a SUMMARIZE metric. If a metric would match multiple mappings
+then the mapping listed first in configuration will be the one it matches.
 
 You may configure multiple statsd sources. A fully explicit configuration of
 three statsd sources follows:
@@ -41,19 +55,25 @@ three statsd sources follows:
   [sources.statsd.primary]
   enabled = true
   port = 8125
-  delete-gauges = true
   forwards = []
+
+  [sources.statsd.primary.mapping]
+  [sources.statsd.primary.mapping.foo_bar]
+  mask = "foo.bar.*"
+  bounds = [0.0, 10.0, 1000.0]
+
+  [sources.statsd.primary.mapping.default]
+  mask = ".*"
+  bounds = [0.0, 0.1, 10.0, 100.0]
 
   [sources.statsd.secondary]
   enabled = true
   port = 8126
-  delete-gauges = false
   forwards = []
 
   [sources.statsd.disabled]
   enabled = false
   port = 8127
-  delete-gauges = true
   forwards = []
 ```
 
