@@ -1,3 +1,5 @@
+# Console
+
 The console sink is useful for development purposes. It will periodically print
 aggregations of ingested [Telemetry]( to stdout and raw LogLines delivered to
 it. It is _not_ wise to leave the console sink enabled to a production
