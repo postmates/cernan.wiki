@@ -5,7 +5,7 @@ and the other with aggregation.
 
 Cernan works very hard to store and process every piece of information you send
 it and, in doing so, to never overwhelm your system. This is born of our
-frustation with other telemetry systems who fail during crisis periods on
+frustation with other telemetry systems which fail during crisis periods on
 account of high telemetry load. That is, should your application begin to
 frantically emit telemetry about its failing state cernan _must_ be able to
 ingest and ship this outward.
@@ -36,13 +36,13 @@ default bin widths are one second. The AggregationMethods are:
   * `SUMMARIZE` :: Produces a quantile summary of the input samples per time
     window.
   * `HISTOGRAM` :: Produces a binned histogram summary of the input samples
-    per time window. 
-  
+    per time window.
+
 The SUM and SET aggregations are defined in cernan itself. The SUMMARIZE aggregation
 is backed by quantile's [CKMS](https://docs.rs/quantiles/0.6.0/quantiles/ckms/index.html)
 and HISTOGRAM by [Histogram](https://docs.rs/quantiles/0.6.0/quantiles/histogram/index.html).
-Sinks are free to choose how to interpret aggregations. Please see sink 
-documentation for full details. 
+Sinks are free to choose how to interpret aggregations. Please see sink
+documentation for full details.
 
 Telemetry may also be considered 'persisted' or 'ephemeral'. A telemetry stream
 that is persisted will roll over as the bin window moves forward in time even if
@@ -56,4 +56,3 @@ protocol, defined
 [here](https://github.com/postmates/cernan/blob/master/resources/protobufs/native.proto). Please
 see the [Sources](Sources) documentation to learn how cernan's source protocols
 map onto this model.
-
