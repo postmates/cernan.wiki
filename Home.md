@@ -1,6 +1,6 @@
 [[images/as17-147-22527-large.jpg]]
 
-Cernan is a telemetry and logging aggregation server. It exposes multiple
+Cernan is a telemetry and log data pipelining server. It exposes multiple
 interfaces for ingestion and can emit to mutiple aggregation sources while doing
 in-flight manipulation of data. Cernan has minimal CPU and memory requirements
 and is intended to service bursty telemetry _without_ load shedding. Cernan aims
