@@ -1,4 +1,4 @@
-# Building Cernan 
+# Building Cernan
 
 The ambition is for cernan to be easily installed and run on development
 machines. The only slight rub is that you _will_ need to install rust. Should be
@@ -23,7 +23,7 @@ and following the onscreen instructions. Run
 
 and you're good to go. Cernan will now be listening for statsd packets on UDP port 8125.
 
-# Example Configuration 
+# Example Configuration
 
 Now that you have a cernan instance built, let's get cernan accepting statsd
 traffic and printing the aggregation out to console. You can find the
@@ -70,15 +70,15 @@ in [Configuration](Configuration). We'll gloss over them for now.
 From the root of the cernan project run cernan with this configuration file:
 
     > cargo run -- -vv --config examples/configs/quickstart.toml
-    
+
 Cernan will now be running and listening on UDP:8125. Go ahead and feed it some
-traffic. 
+traffic.
 
     > while true; do echo "foo.bar:$(gshuf -i1-1000 -n1)|g" | nc -c -u localhost 8125; done
-    
+
 If you don't know the statsd protocol, that's okay. What we're doing here is
 sending a gauge metric with the name "foo.bar" and random values between 1 and
-1000 to cernan. 
+1000 to cernan.
 
 OSX: NOTE that `gshuf` may not be available, but that can be installed by `brew install coreutils`.
 
@@ -110,14 +110,14 @@ the gist of things. If you start emitting random histograms into cernan
 
     > while true; do echo "bing.baz:$(gshuf -i1-1000 -n1)|h" | nc -c -u localhost 8125; done
 
-then you'll see 'summaries' start to fill out. 
+then you'll see 'summaries' start to fill out.
 
-## In-flight Manipulation 
+## In-flight Manipulation
 
 The cernan [filter](Filters) system allows you to manipulate and create data
 inflight. Let's get that going now. Similarly to above, you'll find the
 configuration file for this section in
-`examples/configs/quickstart-filters.toml`. Its content is: 
+`examples/configs/quickstart-filters.toml`. Its content is:
 
 ```toml
 scripts-directory = "examples/scripts/"
@@ -166,20 +166,21 @@ function process_log(pyld)
 end
 
 function tick(pyld)
-end 
+end
 ```
 
-The filter API is described [elsewhere in this wiki](Filters#api) but suffice it
-to say for now that the function `process_metric` will be called for each bit of
+The programmable filter API is
+described [elsewhere in this wiki](FiltersProgrammable#api) but suffice it to
+say for now that the function `process_metric` will be called for each bit of
 telemetry sent through cernan and the function in the above script will replace
 the name of each metric
 with [`frau_im_mond`](https://en.wikipedia.org/wiki/Woman_in_the_Moon). A more
 complicated scripts--in use at Postmates--is
 `examples/scripts/collectd_scrub.lua`.
 
-That's pretty much it for the basics! 
+That's pretty much it for the basics!
 
-# What to read next? 
+# What to read next?
 
 If you want to learn more about all the options cernan has available to control
 its behaviour head on over to [Configuration](Configuration). This page acts as

@@ -6,10 +6,9 @@ that format.
 ## Sources
 
 The cernan server has options to control which ports and protocols are running
-ingestion interfaces. These are referred to as 'sources'. You may read more
-about sources [here](Sources). By default cernan will listen on UDP:8125 and
-TCP:2003 for statsd and graphite traffic. In the following, all sources that
-can be enabled with defaults are:
+ingestion interfaces. These are referred to as 'sources'. By default cernan will
+listen on UDP:8125 and TCP:2003 for statsd and graphite traffic. In the
+following, all sources that can be enabled with defaults are:
 
 ```toml
 [sources]
@@ -18,181 +17,41 @@ can be enabled with defaults are:
   [sources.native]
 ```
 
-### statsd
+The full documentation for sources is [here](Sources).
 
-The statsd source
-accepts
-[etsy/statsd](https://github.com/etsy/statsd/blob/master/docs/metric_types.md)
-encoded payloads. This source will listen on both IPv4 and IPv6 UDP sockets with
-configurable port. The options available for statsd are:
+## Filters
 
-```
-enabled=<BOOL>       Whether the source is enabled. [default: true]
-port=<PORT>          The port for the source to listen on, both IPv4 and IPv6. [default: 8125]
-forwards=<[STRINGS]> The filters and/or sinks to forward into.
-mapping = ARRAY      See below
-```
+The cernan server provides mechanisms to transform in-flight telemetry and
+logs. This mechanism is the 'filter'.
 
-As alluded to in the [statsd source](https://github.com/postmates/cernan/wiki/Sources#statsd)
-documentation statsd timers and statsd histograms may be mapped to different
-cernan aggregations, either [SUMMARIZE or HISTOGRAM](https://github.com/postmates/cernan/wiki/Data-Model#aggregation). The `mapping` array controls, well, this mapping. Each
-member of the array is a table with the following options:
+The full documentation is [here](Filters).
 
-```
-mask=<REGEX>         Metrics with names that match mask will be mapped
-bounds=<FLOAT ARRAY> Sets the upper limit of the histogram bins
-```
+## Sinks
 
-If a timer or histogram metric does not match a mapping that metric will be
-interpreted as a SUMMARIZE metric. If a metric would match multiple mappings
-then the mapping listed first in configuration will be the one it matches.
-
-You may configure multiple statsd sources. A fully explicit configuration of
-three statsd sources follows:
+The cernan server has many ways to ship data to external systems. These are
+called 'sinks'. By default no sinks are enabled. In this mode cernan server
+doesn't do that much. Sinks are configured individually, by name.
 
 ```toml
-[sources]
-  [sources.statsd.primary]
-  enabled = true
-  port = 8125
-  forwards = []
-
-  [sources.statsd.primary.mapping]
-  [sources.statsd.primary.mapping.foo_bar]
-  mask = "foo.bar.*"
-  bounds = [0.0, 10.0, 1000.0]
-
-  [sources.statsd.primary.mapping.default]
-  mask = ".*"
-  bounds = [0.0, 0.1, 10.0, 100.0]
-
-  [sources.statsd.secondary]
-  enabled = true
-  port = 8126
-  forwards = []
-
-  [sources.statsd.disabled]
-  enabled = false
-  port = 8127
-  forwards = []
+[sinks]
+  [sinks.console]
+  [sinks.wavefront]
+  [sinks.null]
+  [sinks.firehose.stream_one]
 ```
 
-We defer discussion of `forwards` to a [later section](#forwards).
-
-### graphite
-
-The graphite source
-accepts
-[plaintext graphite](https://graphite.readthedocs.io/en/latest/feeding-carbon.html#the-plaintext-protocol) encoded
-payloads. This source will listen on both IPv4 and IPv6 TCP sockets with
-configurable port. The options available for graphite are:
-
-```
-enabled=<BOOL>       Whether the source is enabled. [default: true]
-port=<PORT>          The port for the source to listen on, both IPv4 and IPv6. [default: 8125]
-forwards=<[STRINGS]> The filters and/or sinks to forward into.
-```
-
-You may configure multiple graphite sources. A fully explicit configuration of
-three graphite sources follows:
+For sinks which support it cernan can report metadata about the metric. These
+are called ["tags"](Glossary#Tags) by some aggregators and cernan uses this
+terminology. In AWS you might choose to include your instance ID with each
+metric point, as well as the service name. You may set tags like so:
 
 ```toml
-[sources]
-  [sources.graphite.primary]
-  enabled = true
-  port = 2003
-  delete-gauges = true
-  forwards = []
-
-  [sources.graphite.secondary]
-  enabled = true
-  port = 2004
-  delete-gauges = false
-  forwards = []
-
-  [sources.graphite.disabled]
-  enabled = false
-  port = 2005
-  delete-gauges = true
-  forwards = []
+[tags]
+source = cernan
 ```
 
-We defer discussion of `forwards` to a [later section](#forwards).
-
-### native
-
-The native protocol is cernan's preferred method of ingestion. The
-file
-[`resources/protobufs/native_protocol.proto`](https://github.com/postmates/cernan/blob/master/resources/protobufs/native.proto) defines
-the encoding. Cernan requires that each encoded payload be sent over TCP. The
-payload must be length prefixed, the length being an unsigned, network-ordered
-32 bit integer. Please see the the above encoding definition for more
-details. The options available for native are:
-
-```
-enabled=<BOOL>       Whether the source is enabled. [default: true]
-ip=<IP>              IP address to bind to. [default: 0.0.0.0]
-port=<PORT>          The port for the source to listen on. [default: 1972]
-forwards=<[STRINGS]> The filters and/or sinks to forward into.
-```
-
-The native source is a singleton: you may have only one. A fully explicit
-configuration of a source follows:
-
-```toml
-[sources]
-  [sources.native]
-  ip = "127.0.0.1"
-  port = 1972
-```
-
-We defer discussion of `forwards` to a [later section](#forwards).
-
-### internal
-
-The internal sink is cernan's source of self-telemetry. That is, internal code modules
-produce telemetry that can be used by operational staff to understand cernan's runtime
-behaviour. These are all named `cernan.*`. As of this writing no exact list of self-telemetry
-exists. End-users cannot create self-telemetry.
-
-The options available for internal are:
-
-```
-forwards=<[STRINGS]> The filters and/or sinks to forward into.
-```
-
-The internal source is a singleton: you may have only one. If no forwards
-are given the source is considered to be disabled.
-
-We defer discussion of `forwards` to a [later section](#forwards).
-
-### files
-
-The file source reads line-oriented log files from disk. This source will follow
-files across truncations in the manner of tail. The options available for files are:
-
-```
-path=<STRING>        The file path to watch for lines.
-forwards=<[STRINGS]> The filters and/or sinks to forward into.
-```
-
-You may configure multiple file sources. A fully explicit configuration of two
-file sources follow:
-
-```toml
-[sources.files.var_log_logs]
-path = "/var/log/**/*.log"
-
-[sources.files.temporary_log]
-path = "/tmp/temporary.log"
-```
-
-The source `files.var_log_logs` will files whose paths match
-`/var/log/**/*.log`. The source `files.temporary_log` will match only
-`/tmp/temporary.log`. Cernan will discover and follow new matching files as they
-are created.
-
-We defer discussion of `forwards` to a [later section](#forwards).
+Please see [Sinks](Sinks) for the list of supported sinks and for sink-specific
+configuration details.
 
 ## Forwards
 
@@ -246,7 +105,10 @@ will accept independent flush interval configuration but this must be specified 
 
 ## Global Tags
 
-For sinks which support it cernan can report metadata about the metric. These are called "tags" by some aggregators and cernan uses this terminology. You may configure tags per-sink – see sink documentation – or you may specify global tags to be applied to all sinks. You may set global tags like so:
+For sinks which support it cernan can report metadata about the metric. These
+are called "tags" by some aggregators and cernan uses this terminology. You may
+configure tags per-sink – see sink documentation – or you may specify global
+tags to be applied to all sinks. You may set global tags like so:
 
 ```
 [tags]
@@ -254,24 +116,30 @@ source = "cernan"
 hostname = { environment: true, value: "HOSTNAME" }
 ```
 
-The first will set the tag `source` to have the value `cernan`, the second will set `hostname` to have the environment variable value of `HOSTNAME`. Each key / value pair will converted to the appropriate tag, depending on the sink.
+The first will set the tag `source` to have the value `cernan`, the second will
+set `hostname` to have the environment variable value of `HOSTNAME`. Each key /
+value pair will converted to the appropriate tag, depending on the sink.
 
 ## Hopper Index Size
 
-Cernan separates its source / filter / sink threads by using a disk-backed mpsc variant called Hopper. In overload conditions hopper will buffer data to disk, keeping cernan's memory use low. Hopper works by writing index files to disk. This option controls the maximum size of these files.
+Cernan separates its source / filter / sink threads by using a disk-backed mpsc
+variant called Hopper. In overload conditions hopper will buffer data to disk,
+keeping cernan's memory use low. Hopper works by writing index files to
+disk. This option controls the maximum size of these files.
 
 ```
 max-hopper-queue-bytes = <INT> Soft-maximum size in bytes of hopper index files [default: 104857600]
 ```
 
-The default size of the index files is 100MB. On disk constrained systems with complex event routing you may wish to set this value lower.
+The default size of the index files is 100MB. On disk constrained systems with
+complex event routing you may wish to set this value lower.
 
 ## Data Directory
 
 By default cernan will put its on-disk queues into TMPDIR. While this is
 acceptable for testing and development this is not desirable for production
 deployments. You may adjust where cernan stores its on-disk queues with the
-`data-directory` directive:
+`data-directory` option:
 
 ```toml
 data-directory = "/var/lib/cernan/"
@@ -280,6 +148,20 @@ data-directory = "/var/lib/cernan/"
 In the above, we are requiring that cernan store its files in
 `/var/lib/cernan`. The structure of this data is not defined. Cernan will _not_
 create the path `data-directory` points to if it does not exist.
+
+## Scripts Directory
+
+By default cernan will read [programmable filters](FiltersProgrammable) from
+`/tmp/cernan-scripts`. While this is acceptable for testing and development this
+is not desirable for production deployments. You may adjust where cernan
+searches for on-disk scripts with the `data-directory` option:
+
+```toml
+scripts-directory = "/etc/cernan/scripts"
+```
+
+Cernan will _not_ create the path `scripts-directory` points to if it does not
+exist.
 
 ## Eliding Points
 
@@ -297,106 +179,3 @@ bin_width = 1
 [sinks.wavefront]
 bin_width = 10
 ```
-
-## Filters
-
-Cernan provides a facility for transforming in-flight telemetry and logs. This
-facility is the 'filter'. Filters are programmable
-in [lua 5.3](https://www.lua.org/). The full API is
-documented [elsewhere in this wiki](Filters#api).
-
-Let's say we want to write a filter to strip instance metadata from collectd
-metrics. Recall that collectd metric names look like so:
-
-    collectd.computer_name.interface-lo.if_errors.tx
-
-and what we'd like to do is avoid emitting the 'computer_name' to our
-sinks. Enabling filters in configuration is much like enabling a sink or source.
-
-```toml
-scripts-directory = "examples/scripts/"
-
-[sources]
-  [sources.graphite.primary]
-  enabled = true
-  port = 2004
-  forwards = ["filters.programmable.collectd_scrub"]
-
-[filters]
-  [filters.programmable.collectd_scrub]
-  script = "collectd_scrub.lua"
-  forwards = ["sinks.console"]
-
-[sinks]
-  [sinks.console]
-  bin_width = 1
-```
-
-Note that `scripts-directory` must exist and contain the file
-`collectd_scrub.lua`. The scrub program:
-
-```lua
-count_per_tick = 0
-
-function process_metric(pyld)
-   count_per_tick = count_per_tick + 1
-
-   local old_name = payload.metric_name(pyld, 1)
-   local collectd, rest = string.match(old_name, "^(collectd)[%.@][%w_]+(.*)")
-   if collectd ~= nil then
-      local new_name = string.format("%s%s", collectd, rest)
-      payload.set_metric_name(pyld, 1, new_name)
-   end
-end
-
-function process_log(pyld)
-end
-
-function tick(pyld)
-   payload.push_metric(pyld, "count_per_tick", count_per_tick)
-   payload.push_log(pyld, string.format("count_per_tick: %s", count_per_tick))
-   count_per_tick = 0
-end
-```
-
-Cernan will pass every metric through the function `process_metric` and this
-program will inspect the name, extract the offending bit of metadata and reset
-the name in the payload metric.
-
-There's a little more than filtering going on here. Every `flush-interval` a
-filter's `tick` will be called. `collectd_scrub` is pushing a new metric called
-`count_per_tick` into the payload, as well as a new log line.
-
-Payloads are indexed from 1. Negative offsets are also supported, as in
-Lua. This is a break from similar systems like heka that index from 0. Metrics
-and logs are indexed separately.
-
-Please see [Filters-API](Filters#api) in this wiki for more details.
-
-## Sinks
-
-By default no sinks are enabled. In this mode cernan server doesn't do that
-much. Sinks are configured individually, by name. To enable a sink with defaults
-it is sufficient to make an entry for it. In the following, all sinks are
-enabled with their defaults:
-
-```toml
-[sinks]
-  [sinks.console]
-  [sinks.wavefront]
-  [sinks.null]
-  [sinks.firehose.stream_one]
-```
-
-For sinks which support it cernan can report metadata about the metric. These
-are called ["tags"](Glossary#Tags) by some aggregators and cernan uses this
-terminology. In AWS you might choose to include your instance ID with each
-metric point, as well as the service name. You may set tags like so:
-
-```toml
-[tags]
-source = cernan
-```
-
-Please see [Sinks](Sinks) for the list of supported sinks and for sink-specific
-configuration details.

@@ -15,16 +15,3 @@ production-like conditions or waiting for community review.
   * [ElasticSearch](SinksElasticSearch)
 
 ## Experimental
-
-## Stable
-
-### Prometheus
-
-The prometheus sink aggregates Telemetry in local storage, exposing an HTTP
-interface through which [Prometheus](https://prometheus.io/) is able to
-periodically poll for alerting purposes.
-
-### ElasticSearch
-
-The ElasticSearch sink collects LogLines in local storage, flushing them to
-the configured ElasticSearch cluster every flush interval.
