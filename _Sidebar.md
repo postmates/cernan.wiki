@@ -13,6 +13,7 @@
 * [Data Model](Data-Model)
 * [Sources](Sources)
   * [Files](SourcesFiles)
+  * [Internal](SourcesInternal)
   * [Graphite](SourcesGraphite)
   * [Native](SourcesNative)
   * [Statsd](SourcesStatsd)
