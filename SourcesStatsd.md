@@ -33,6 +33,7 @@ The statsd source configuration options are as follows:
   * `enabled` :: whether the source is enabled [default: true]
   * `port` :: the port for the source to listen on, both IPv4 and IPv6 [default: 8125]
   * `forwards` :: the filters and/or sinks to forward into [default: []]
+  * `summarize_error_bound` :: configure the error boundary of summary types [default: 0.001] (SINCE 0.8.0)
   * `mapping` :: ARRAY (see below)
 
 The forward concept is described in detail [here](Configuration#Forwards).
