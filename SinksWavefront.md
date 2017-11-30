@@ -8,6 +8,7 @@ The wavefront sink configuration options are as follows:
   * `port` :: the network port toward which to push data [default: 2878]
   * `host` :: the host (IP or DNS) toward which to push data [default: 127.0.0.1]
   * `bin_width` :: determines how many seconds wide an aggregation bin is [default: 1]
+  * `age_threshold` :: threshold in seconds for telemetry shedding [default: None] (SINCE 0.8.2)
   * `percentiles` :: a map from key-name to a percentile (see [percentiles](SinksWavefront#Percentiles))
   * `padding` :: a map from aggregation kind to boolean. (see [padding](SinksWavefront#Padding))
 
