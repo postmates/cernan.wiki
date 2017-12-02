@@ -11,6 +11,7 @@ The elasticsearch sink configuration options are as follows:
   * `secure` :: whether to attempt HTTPS or not with the elasticsearch host [default: false]
   * `index-prefix` :: the index prefix for elasticsearch writes [default: ""]
   * `index_type` :: the `_type` of each payload [default: "payload"]
+  * `delivery_attempt_limit` :: determines how many attempts will be made to deliver a single log line [default: 10] (SINCE 0.8.3)
   * `flush_interval` :: determines how often to flush, overrides global `flush_interval` [default: 60]
 
 Please be aware that `index-prefix` is with a hyphen, not an underscore. Also,
