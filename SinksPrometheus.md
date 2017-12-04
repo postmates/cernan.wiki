@@ -24,11 +24,11 @@ The prometheus sink configuration options are as follows:
 
   * `port` :: the port to start the prometheus HTTP server on [default: 8086]
   * `host` :: the host to bind the prometheus HTTP server to [default: "127.0.0.1"]
-  * `capacity_in_seconds` :: the total number of seconds of SUMMARIZE telemetry to maintain [default: 10]
+  * `capacity_in_seconds` :: the total number of seconds of SUMMARIZE telemetry to maintain [default: 600]
 
 The SUMMARIZE telemetry are maintained in a sliding window, summed together when
 Prometheus performs a scrape and with older values being discarded only on
-insertion of new values. The width of this window is `retain_limit` seconds.
+insertion of new values. The width of this window is `capacity_in_seconds` seconds.
 
 ### Example
 
