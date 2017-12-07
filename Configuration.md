@@ -113,7 +113,7 @@ tags to be applied to all sinks. You may set global tags like so:
 ```
 [tags]
 source = "cernan"
-hostname = { environment: true, value: "HOSTNAME" }
+hostname = { environment = true, value = "HOSTNAME" }
 ```
 
 The first will set the tag `source` to have the value `cernan`, the second will
