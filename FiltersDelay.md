@@ -7,7 +7,7 @@ old" can only be understood in the context of a specific deployment.
 
 The delay filter configuration options are as follows:
 
-  * `tolerance` :: the maximum number of seconds a point may be to pass this filter
+  * `tolerance` :: the the maximum difference (in seconds) between the current time and a point's such that the point is allowed to pass this filter
   * `forwards` :: the filters and/or sinks to forward into [default: []]
 
 The forward concept is described in detail [here](Configuration#Forwards).
