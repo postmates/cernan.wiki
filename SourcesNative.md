@@ -18,7 +18,7 @@ The native source configuration options are as follows:
   * `port` :: the port for the source to listen on [default: 1972]
   * `forwards` :: the filters and/or sinks to forward into
 
-The native source is a singleton: you may have only one.
+You may have more than one native source. 
 
 The forward concept is described in detail [here](Configuration#Forwards).
 
@@ -26,7 +26,11 @@ The forward concept is described in detail [here](Configuration#Forwards).
 
 ```toml
 [sources]
-  [sources.native]
+  [sources.native.primary]
   ip = "127.0.0.1"
   port = 1972
+
+  [sources.native.primary]
+  ip = "127.0.0.1"
+  port = 1981
 ```
