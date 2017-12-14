@@ -14,7 +14,7 @@ following, all sources that can be enabled with defaults are:
 [sources]
   [sources.statsd.primary]
   [sources.graphite.primary]
-  [sources.native]
+  [sources.native.primary]
 ```
 
 The full documentation for sources is [here](Sources).
