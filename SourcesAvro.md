@@ -3,7 +3,7 @@ The avro source accepts [avro](https://avro.apache.org/docs/current/) encoded ev
 Each accepted connection receives its own dedicated thread which:
 
 * Decodes the given payload's header, ensuring the payload is valid Avro.
-* Records the payload, as published, Hopper queues for later processing.
+* Records the payload, as published, into Hopper queues for later processing.
 
 ## Available Clients
 
