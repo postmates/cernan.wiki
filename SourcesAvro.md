@@ -24,7 +24,7 @@ You may configure multiple avro sources.
 
 A versioned-length prefixed, versioned, binary wire protocol governs which features are available to publishing clients.  See below for a listing of the currently supported versions and their features:
 
-* [v1](https://github.com/postmates/cernan/wiki/SourcesAvro/v1)
+* [v1](SourcesAvroV1)
 
 ### Example
 
