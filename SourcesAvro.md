@@ -5,10 +5,6 @@ Each accepted connection receives its own dedicated thread which:
 * Decodes the given payload's header, ensuring the payload is valid Avro.
 * Records the payload, as published, as metric::event::Raw types into Hopper queues for later processing.
 
-## Available Clients
-
-  * pycernan.avro.Client (Python, Coming Soon)
-
 ## Configuration
 
   * `enabled` :: whether the source is enabled [default: true]
@@ -19,12 +15,6 @@ Each accepted connection receives its own dedicated thread which:
 The forward concept is described in detail [here](Configuration#Forwards).
 
 You may configure multiple avro sources.
-
-### Publication Features
-
-A versioned-length prefixed, versioned, binary wire protocol governs which features are available to publishing clients.  See below for a listing of the currently supported versions and their features:
-
-* [v1](SourcesAvroV1)
 
 ### Example
 
@@ -45,3 +35,32 @@ A versioned-length prefixed, versioned, binary wire protocol governs which featu
   port = 2004
   forwards = []
 ```
+
+
+### Wire Protocol
+
+The avro source accepts length prefixed transmissions of the form:
+
+```
+| length - 4 bytes, big-endian | header - N bytes | avro_blob - M bytes |
+```
+
+where:
+
+* length  :: A 32 bit, big-endian unsigned integer representing the size in bytes of the `header` and the subsequent `avro_blob`.
+* header :: A version prefixed [header] governing how to publish the given `avro_blob`.  See [Headers](#headers).
+* avro_blob :: An avro encoded binary blob.
+
+#### Headers
+
+Version prefixed headers control which publication features are available to a client.
+
+The following versions are currently supported: 
+
+* [V1](SourcesAvroV1)
+
+## Available Clients
+
+  * pycernan.avro.Client (Python, Coming Soon)
+
+
