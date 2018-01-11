@@ -16,3 +16,4 @@ review.
   * [Statsd](SourcesStatsd)
 
 ## Experimental
+  * [Avro](SourcesAvro)
