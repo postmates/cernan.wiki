@@ -1,9 +1,9 @@
 ## Header Contents
 
 ```
-| version - 4 bytes   |   control - 4 bytes  |
-|               id - 8 bytes                 |
-|           order_by - 8 bytes               |
+| version - 4 bytes, big-endian   |   control - 4 bytes, big-endian  |
+|                      id - 8 bytes, big-endian                      |
+|                     order_by - 8 bytes, big-endian                 |
 ```
 
 where:
