@@ -47,9 +47,9 @@ The avro source accepts length prefixed transmissions of the form:
 
 where:
 
-* length  :: A 32 bit, big-endian unsigned integer representing the size in bytes of the `header` and the subsequent `avro_blob`.
-* header :: A version prefixed [header] governing how to publish the given `avro_blob`.  See [Headers](#headers).
-* avro_blob :: An avro encoded binary blob.
+* `length`  :: A 32 bit, big-endian unsigned integer representing the size in bytes of the `header` and the subsequent `avro_blob`.
+* `header` :: A version prefixed [header] governing how to publish the given `avro_blob`.  See [Headers](#headers).
+* `avro_blob` :: An avro encoded binary blob.
 
 #### Headers
 
