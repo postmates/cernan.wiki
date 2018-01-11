@@ -12,6 +12,7 @@
   * [Sinks](Configuration#sinks)
 * [Data Model](Data-Model)
 * [Sources](Sources)
+  * [Avro](SourcesAvro)
   * [Files](SourcesFiles)
   * [Internal](SourcesInternal)
   * [Graphite](SourcesGraphite)
