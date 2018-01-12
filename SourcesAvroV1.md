@@ -3,7 +3,7 @@
 ```
 | version - 4 bytes, big-endian   |   control - 4 bytes, big-endian  |
 |                      id - 8 bytes, big-endian                      |
-|                     order_by - 8 bytes, big-endian                 |
+|                   order_by - 8 bytes, big-endian                   |
 ```
 
 where:
