@@ -11,7 +11,7 @@ where:
  * `control` :: flags governing how the avro_blob is to be published.  See [Control Flags](#control-flags).
  * `id` :: client assigned unsigned, 64-bit id for the payload.  Sent in reply on
            successful publication when `control` contains the `SYNC` flag.
- * `shard_by` :: unsigned, 64-bit value used by some sinks to order payloads within upstream buckets.
+ * `shard_by` :: unsigned, 64-bit value used by some sinks to serialize payloads within upstream shard (buckets).
 
 ### Control Flags
  * `SYNC` :: 0x00000001 - when specified the avro source will ACK publication into Cernan's internal queues by sending the payload's corresponding `id` back to the client.
