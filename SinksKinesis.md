@@ -6,7 +6,7 @@ Under anticipated operating conditions, this sink guarantees at least once deliv
 
 The following configuration options are available for `kinesis` sinks:
 
-  * `stream` - Stream to post events to.  Required.
+  * `stream_name` - Stream to post events to.  Required.
   * `region` - The AWS region `stream` exists in.  Optional, by default this is inferred from your environment.
   * `flush_interval` - Frequency (in seconds) the local buffer is flushed.  Optional, default = 1.
 
@@ -15,7 +15,7 @@ The following configuration options are available for `kinesis` sinks:
 ```toml
 [sinks]
   [sinks.kinesis.mystream]
-  stream = "mystream"
+  stream_name = "mystream"
 ```
 
 Note - It is up to the user to ensure that the operating environment has the proper permissions to post to the given stream.
