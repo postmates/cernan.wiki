@@ -15,3 +15,5 @@ production-like conditions or waiting for community review.
   * [ElasticSearch](SinksElasticSearch)
 
 ## Experimental
+
+  * [Kinesis](SinksKinesis)
