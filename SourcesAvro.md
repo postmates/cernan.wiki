@@ -61,6 +61,6 @@ The following versions are currently supported:
 
 ## Available Clients
 
-  * pycernan.avro.Client (Python, Coming Soon)
+  * [pycernan.avro.Client](https://github.com/postmates/pycernan/tree/master/pycernan/avro) (Python)
 
 
