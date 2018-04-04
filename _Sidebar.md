@@ -23,6 +23,7 @@
   * [Console](SinksConsole)
   * [ElasticSearch](SinksElasticSearch)
   * [InfluxDB](SinksInfluxdb)
+  * [Kafka](SinksKafka)
   * [Kinesis](SinksKinesis)
   * [Native](SinksNative)
   * [Null](SinksNull)
