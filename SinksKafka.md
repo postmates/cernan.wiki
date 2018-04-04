@@ -26,8 +26,6 @@ In addition, a `librdkafka` toml table can be specified for fine-tuning the unde
     "socket.blocking.max.ms" = 250
 ```
 
-Note - It is up to the user to ensure that the operating environment has the proper permissions to post to the given stream.
-
 ## Internal Telemetry
 
 * `cernan.sinks.kafka.publish.success` - Total records published successfully.
