@@ -36,21 +36,6 @@ You may configure multiple avro sources.
   forwards = []
 ```
 
-
-### Wire Protocol
-
-The avro source accepts length prefixed transmissions of the form:
-
-```
-| length - 4 bytes, big-endian | header - N bytes | avro_blob - M bytes |
-```
-
-where:
-
-* `length`  :: A 32 bit, big-endian unsigned integer representing the size in bytes of the `header` and the subsequent `avro_blob`.
-* `header` :: A version prefixed [header] governing how to publish the given `avro_blob`.  See [Headers](#headers).
-* `avro_blob` :: An avro encoded binary blob.
-
 #### Headers
 
 Version prefixed headers control which publication features are available to a client.
@@ -58,6 +43,7 @@ Version prefixed headers control which publication features are available to a c
 The following versions are currently supported: 
 
 * [V1](SourcesAvroV1)
+* [V2](SourcesAvroV2)
 
 ## Available Clients
 
